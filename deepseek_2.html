@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Hà Nội Du Lịch | Khám Phá Thủ Đô</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* (toàn bộ CSS giữ nguyên như phiên bản trước) */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #fef9f2; color: #2c2b28; line-height: 1.5; }
+        .navbar { background: rgba(255, 249, 240, 0.96); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(200,170,130,0.2); }
+        .nav-container { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; flex-wrap: wrap; }
+        .logo h1 { font-size: 1.6rem; font-weight: 800; background: linear-gradient(135deg, #b76a2c, #d99e4c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .logo span { font-size: 0.75rem; color: #b87333; display: block; }
+        .nav-menu { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+        .nav-menu li { cursor: pointer; font-weight: 600; padding: 0.5rem 0; color: #4a3b2c; transition: 0.2s; border-bottom: 2px solid transparent; }
+        .nav-menu li:hover, .nav-menu li.active { color: #c45c1a; border-bottom-color: #c45c1a; }
+        .page-container { max-width: 1280px; margin: 0 auto; padding: 2rem 2rem 3rem; min-height: 70vh; }
+        .page { display: none; animation: fade 0.3s ease; }
+        .page.active-page { display: block; }
+        @keyframes fade { from { opacity: 0; transform: translateY(12px);} to { opacity: 1; transform: translateY(0);} }
+        .section-title { font-size: 2.2rem; font-weight: 700; margin-bottom: 2rem; color: #2f241b; position: relative; display: inline-block; }
+        .section-title:after { content: ''; display: block; width: 60%; height: 3px; background: #d9a066; margin-top: 8px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; margin-top: 1rem; }
+        .card { background: white; border-radius: 28px; overflow: hidden; transition: 0.25s ease; box-shadow: 0 10px 20px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+        .card-img { height: 210px; background-size: cover; background-position: center; }
+        .card-content { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+        .card-content h3 { font-size: 1.4rem; margin-bottom: 0.5rem; color: #b1622c; }
+        .card-content p { margin-bottom: 1rem; color: #5a4a38; }
+        .btn-detail { background: transparent; border: 1.5px solid #b87333; color: #b87333; padding: 0.5rem 1rem; border-radius: 40px; font-weight: 500; cursor: pointer; transition: 0.2s; align-self: flex-start; margin-top: auto; }
+        .btn-detail:hover { background: #b87333; color: white; }
+        .food-grid, .culture-grid, .lifestyle-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+        .food-card, .culture-card, .lifestyle-card { background: white; border-radius: 2rem; padding: 1.5rem; text-align: center; transition: 0.2s; display: flex; flex-direction: column; }
+        .food-card img, .culture-card img, .lifestyle-card img { width: 100%; height: 160px; object-fit: cover; border-radius: 1.2rem; margin-bottom: 1rem; }
+        .food-card h4, .culture-card h4, .lifestyle-card h4 { font-size: 1.4rem; color: #b1622c; margin-bottom: 0.5rem; }
+        .detail-container { display: none; background: white; border-radius: 2rem; padding: 2rem; margin-top: 1rem; position: relative; box-shadow: 0 20px 35px rgba(0,0,0,0.1); animation: fade 0.2s ease; }
+        .detail-container.active-detail { display: block; }
+        .back-button { position: absolute; top: 1.5rem; right: 1.5rem; background: #b87333; color: white; border: none; border-radius: 40px; padding: 0.5rem 1.2rem; font-weight: 600; cursor: pointer; z-index: 10; }
+        .back-button:hover { background: #8e4a1f; }
+        .detail-content { max-width: 900px; margin: 0 auto; }
+        .detail-content img { width: 100%; max-height: 400px; object-fit: cover; border-radius: 1.5rem; margin-bottom: 1.5rem; }
+        .detail-content h2 { font-size: 2rem; color: #b1622c; margin-bottom: 1rem; }
+        .detail-content p { font-size: 1.05rem; line-height: 1.6; margin-bottom: 1rem; color: #2c2b28; }
+        footer { background: #2e2a24; color: #e7dacf; text-align: center; padding: 2rem; margin-top: 2rem; }
+        .hero-banner { background: linear-gradient(107deg, #ebd7bc, #f7ecdf), url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80') center/cover; padding: 3rem; border-radius: 2rem; margin-bottom: 2rem; text-align: center; }
+        .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin: 2.5rem 0; }
+        .overview-card { background: white; border-radius: 2rem; padding: 1.8rem; text-align: center; box-shadow: 0 6px 14px rgba(0,0,0,0.03); border: 1px solid #f2e2d2; }
+        .overview-card i { font-size: 2.8rem; color: #c45c1a; margin-bottom: 1rem; }
+        .btn-submit { background: #b87333; color: white; border: none; padding: 0.9rem 2rem; border-radius: 60px; font-weight: 600; cursor: pointer; display: inline-block; text-decoration: none; }
+        .btn-outline { background: transparent; border: 1.5px solid #b87333; color: #b87333; margin-top: 1rem; padding: 0.5rem 1.2rem; border-radius: 40px; font-weight: 500; cursor: pointer; display: inline-block; }
+        @media (max-width: 768px) { .nav-container { flex-direction: column; gap: 0.8rem; } .page-container { padding: 1.5rem; } .section-title { font-size: 1.8rem; } }
+        /* New sections styles */
+        .testimonial-grid, .gallery-grid, .events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; margin: 2rem 0; }
+        .testimonial-card { background: white; border-radius: 2rem; padding: 1.8rem; text-align: center; box-shadow: 0 6px 14px rgba(0,0,0,0.05); transition: transform 0.2s; }
+        .testimonial-card:hover { transform: translateY(-5px); }
+        .testimonial-avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; border: 3px solid #d9a066; }
+        .testimonial-name { font-weight: 700; font-size: 1.1rem; color: #b1622c; }
+        .testimonial-stars { color: #f4b642; margin: 0.5rem 0; }
+        .gallery-item { border-radius: 1.5rem; overflow: hidden; box-shadow: 0 6px 14px rgba(0,0,0,0.1); transition: transform 0.2s; }
+        .gallery-item img { width: 100%; height: 220px; object-fit: cover; transition: transform 0.3s; }
+        .gallery-item:hover img { transform: scale(1.05); }
+        .event-card { background: white; border-radius: 2rem; overflow: hidden; box-shadow: 0 6px 14px rgba(0,0,0,0.05); transition: transform 0.2s; }
+        .event-card:hover { transform: translateY(-5px); }
+        .event-img { height: 180px; background-size: cover; background-position: center; }
+        .event-content { padding: 1.5rem; }
+        .event-date { font-size: 0.85rem; color: #b87333; font-weight: 600; margin-bottom: 0.5rem; }
+        .event-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .event-location { font-size: 0.9rem; color: #6c5a48; margin-bottom: 1rem; }
+        .btn-small { background: transparent; border: 1.5px solid #b87333; color: #b87333; padding: 0.4rem 1rem; border-radius: 40px; font-weight: 500; cursor: pointer; transition: 0.2s; display: inline-block; }
+        .btn-small:hover { background: #b87333; color: white; }
+        .modal-event { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 1000; align-items: center; justify-content: center; }
+        .modal-event-content { background: white; max-width: 700px; width: 90%; border-radius: 2rem; overflow-y: auto; max-height: 85vh; position: relative; animation: fadeUp 0.3s ease; }
+        .modal-event-img { width: 100%; height: 250px; object-fit: cover; }
+        .modal-event-text { padding: 2rem; }
+        .modal-event-close { position: absolute; top: 1rem; right: 1rem; background: #b87333; color: white; border: none; border-radius: 50%; width: 36px; height: 36px; font-size: 1.2rem; cursor: pointer; z-index: 10; }
+        .modal-event-close:hover { background: #8e4a1f; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px);} to { opacity: 1; transform: translateY(0);} }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1>HÀ NỘI</h1>
+            <span>Du lịch tinh hoa</span>
+        </div>
+        <ul class="nav-menu">
+            <li data-page="home" class="active">Trang chủ</li>
+            <li data-page="about">Giới thiệu</li>
+            <li data-page="destinations">Điểm đến</li>
+            <li data-page="cuisine">Ẩm thực</li>
+            <li data-page="culture">Nghệ thuật & Văn hóa</li>
+            <li data-page="lifestyle">Con người & Phong cách sống</li>
+        </ul>
+    </div>
+</nav>
+
+<div class="page-container">
+    <!-- TRANG CHỦ -->
+    <div id="home-page" class="page active-page">
+        <div class="hero-banner">
+            <h2>Khám phá Hà Nội</h2>
+            <p style="font-size:1.2rem;">Hà Nội – nơi những giá trị văn hóa, ẩm thực và lịch sử hội tụ</p>
+            <button class="btn-submit" style="margin-top:1.2rem;" onclick="switchToPage('destinations')">Khám phá ngay →</button>
+        </div>
+        <div class="overview-grid">
+            <div class="overview-card"><i class="fas fa-landmark"></i><h3>Giới thiệu</h3><p>Hà Nội ngàn năm văn hiến – lịch sử và kiến trúc độc đáo.</p><button class="btn-outline" onclick="switchToPage('about')">Xem chi tiết →</button></div>
+            <div class="overview-card"><i class="fas fa-map-marker-alt"></i><h3>Điểm đến</h3><p>Hồ Gươm, Văn Miếu, Lăng Bác, Phố cổ...</p><button class="btn-outline" onclick="switchToPage('destinations')">Xem chi tiết →</button></div>
+            <div class="overview-card"><i class="fas fa-utensils"></i><h3>Ẩm thực</h3><p>Phở, bún chả, bánh cuốn Thanh Trì – hương vị Hà thành.</p><button class="btn-outline" onclick="switchToPage('cuisine')">Xem chi tiết →</button></div>
+            <div class="overview-card"><i class="fas fa-palette"></i><h3>Nghệ thuật & Văn hóa</h3><p>Ca trù, múa rối nước, tranh dân gian, làng nghề.</p><button class="btn-outline" onclick="switchToPage('culture')">Xem chi tiết →</button></div>
+            <div class="overview-card"><i class="fas fa-users"></i><h3>Con người & Phong cách sống</h3><p>Nét thanh lịch, trà đá vỉa hè, nhịp sống thủ đô.</p><button class="btn-outline" onclick="switchToPage('lifestyle')">Xem chi tiết →</button></div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 2rem; margin-bottom: 2rem;">
+            <div style="flex:1; background:#fff4ea; border-radius:2rem; padding:1.5rem;"><i class="fas fa-heart fa-2x" style="color:#b87333;"></i><h3>Thành phố vì hòa bình</h3><p>UNESCO vinh danh – nơi giao thoa văn hóa.</p></div>
+            <div style="flex:1; background:#fff4ea; border-radius:2rem; padding:1.5rem;"><i class="fas fa-camera fa-2x" style="color:#b87333;"></i><h3>Góc check-in triệu like</h3><p>Cầu Thê Húc, Phố cổ, tàu điện.</p></div>
+            <div style="flex:1; background:#fff4ea; border-radius:2rem; padding:1.5rem;"><i class="fas fa-gift fa-2x" style="color:#b87333;"></i><h3>Quà tặng du lịch</h3><p>Voucher ưu đãi và lịch trình riêng.</p></div>
+        </div>
+
+        <!-- CẢM NHẬN TỪ DU KHÁCH -->
+        <h2 class="section-title">Cảm nhận từ du khách</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/women/68.jpg" alt="avatar">
+                <div class="testimonial-name">Nguyễn Minh Anh</div>
+                <div class="testimonial-stars">★★★★★</div>
+                <p>"Hà Nội đẹp đến nao lòng. Tôi đã đi nhiều nơi nhưng chưa đâu có nét thanh lịch và ẩm thực tinh tế như ở đây."</p>
+            </div>
+            <div class="testimonial-card">
+                <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="avatar">
+                <div class="testimonial-name">David Johnson (Mỹ)</div>
+                <div class="testimonial-stars">★★★★★</div>
+                <p>"I fell in love with Hanoi's old quarter and egg coffee. The people are incredibly friendly. Will come back!"</p>
+            </div>
+            <div class="testimonial-card">
+                <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/women/45.jpg" alt="avatar">
+                <div class="testimonial-name">Trần Thị Hương</div>
+                <div class="testimonial-stars">★★★★★</div>
+                <p>"Mùa thu Hà Nội thật lãng mạn. Đi bộ quanh Hồ Gươm, ngắm hoa sữa, thưởng thức cốm – kỷ niệm khó quên."</p>
+            </div>
+        </div>
+
+        <!-- THƯ VIỆN ẢNH ĐẸP -->
+        <h2 class="section-title">Thư viện ảnh đẹp</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&auto=format" alt="Hồ Gươm"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=500&auto=format" alt="Văn Miếu"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1576053139770-2c7a7dcd8e26?w=500&auto=format" alt="Phố cổ"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1563357989-76e4de55d6ab?w=500&auto=format" alt="Lăng Bác"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1584619524454-4c51cf1ae0c2?w=500&auto=format" alt="Bát Tràng"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1588849953224-9cb0c5a6ec3b?w=500&auto=format" alt="Nhà hát Lớn"></div>
+        </div>
+
+        <!-- SỰ KIỆN & LỄ HỘI SẮP TỚI -->
+        <h2 class="section-title">Sự kiện & lễ hội sắp tới</h2>
+        <div class="events-grid" id="events-grid"></div>
+    </div>
+
+    <!-- TRANG GIỚI THIỆU -->
+    <div id="about-page" class="page">
+        <h2 class="section-title">Về Hà Nội</h2>
+        <div id="about-grid" class="grid-3"></div>
+        <div id="about-detail" class="detail-container">
+            <button class="back-button" onclick="hideDetail('about')"><i class="fas fa-arrow-left"></i> Trở lại</button>
+            <div class="detail-content" id="about-detail-content"></div>
+        </div>
+    </div>
+
+    <!-- TRANG ĐIỂM ĐẾN -->
+    <div id="destinations-page" class="page">
+        <h2 class="section-title">Địa danh nổi bật</h2>
+        <div id="destinations-grid" class="grid-3"></div>
+        <div id="destinations-detail" class="detail-container">
+            <button class="back-button" onclick="hideDetail('destinations')"><i class="fas fa-arrow-left"></i> Trở lại</button>
+            <div class="detail-content" id="destinations-detail-content"></div>
+        </div>
+    </div>
+
+    <!-- TRANG ẨM THỰC (đã thay cà phê trứng bằng bánh cuốn Thanh Trì) -->
+    <div id="cuisine-page" class="page">
+        <h2 class="section-title">Tinh hoa Ẩm thực Hà Nội</h2>
+        <div id="cuisine-grid" class="food-grid"></div>
+        <div id="cuisine-detail" class="detail-container">
+            <button class="back-button" onclick="hideDetail('cuisine')"><i class="fas fa-arrow-left"></i> Trở lại</button>
+            <div class="detail-content" id="cuisine-detail-content"></div>
+        </div>
+    </div>
+
+    <!-- TRANG NGHỆ THUẬT & VĂN HÓA -->
+    <div id="culture-page" class="page">
+        <h2 class="section-title">Nghệ thuật & Văn hóa</h2>
+        <div id="culture-grid" class="culture-grid"></div>
+        <div id="culture-detail" class="detail-container">
+            <button class="back-button" onclick="hideDetail('culture')"><i class="fas fa-arrow-left"></i> Trở lại</button>
+            <div class="detail-content" id="culture-detail-content"></div>
+        </div>
+    </div>
+
+    <!-- TRANG CON NGƯỜI & PHONG CÁCH SỐNG -->
+    <div id="lifestyle-page" class="page">
+        <h2 class="section-title">Con người & Phong cách sống</h2>
+        <div id="lifestyle-grid" class="lifestyle-grid"></div>
+        <div id="lifestyle-detail" class="detail-container">
+            <button class="back-button" onclick="hideDetail('lifestyle')"><i class="fas fa-arrow-left"></i> Trở lại</button>
+            <div class="detail-content" id="lifestyle-detail-content"></div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Du lịch Hà Nội – Trải nghiệm tinh hoa Thủ đô</p>
+</footer>
+
+<!-- Modal cho sự kiện -->
+<div id="eventModal" class="modal-event">
+    <div class="modal-event-content">
+        <button class="modal-event-close" onclick="closeEventModal()">&times;</button>
+        <img id="modalEventImg" class="modal-event-img" src="" alt="">
+        <div class="modal-event-text">
+            <h2 id="modalEventTitle"></h2>
+            <p id="modalEventDate" style="color:#b87333; margin-bottom:0.5rem;"></p>
+            <p id="modalEventLocation" style="color:#6c5a48; margin-bottom:1rem;"></p>
+            <p id="modalEventDesc"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---------- DỮ LIỆU ----------
+    // Dữ liệu sự kiện (giữ nguyên)
+    const eventsData = [
+        { id: "gioing", name: "Lễ hội Gióng", date: "10 - 15/04/2026", location: "Đền Phù Đổng, Gia Lâm, Hà Nội", img: "https://images.unsplash.com/photo-1588849953224-9cb0c5a6ec3b?w=800&auto=format", desc: "Lễ hội Gióng diễn ra tại đền Phù Đổng, tưởng nhớ Thánh Gióng – người anh hùng đánh giặc cứu nước. Đây là lễ hội truyền thống lớn nhất Hà Nội, được UNESCO công nhận là Di sản văn hóa phi vật thể của nhân loại. Du khách sẽ được chứng kiến các nghi thức rước kiệu, diễn xướng và tái hiện không khí hào hùng của thời đại Hùng Vương." },
+        { id: "aodai", name: "Triển lãm Áo dài Hà Nội", date: "25/04 - 05/05/2026", location: "Trung tâm Văn hóa Hồ Gươm", img: "https://images.unsplash.com/photo-1584873481005-5d8b5a8b3a2f?w=800&auto=format", desc: "Triển lãm giới thiệu bộ sưu tập áo dài của các nhà thiết kế nổi tiếng, kết hợp trình diễn thời trang và không gian nghệ thuật. Sự kiện nhằm tôn vinh vẻ đẹp của tà áo dài Việt Nam, thu hút đông đảo du khách và người dân Thủ đô. Đến đây, bạn có thể tham quan, chụp ảnh và tham gia các hoạt động trải nghiệm." },
+        { id: "nhacphoco", name: "Đêm nhạc Phố cổ", date: "15/05/2026", location: "Phố đi bộ Hồ Gươm", img: "https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=800&auto=format", desc: "Đêm nhạc đường phố với sự tham gia của nhiều nghệ sĩ trẻ, trình diễn các ca khúc về Hà Nội và những bản nhạc quốc tế. Sự kiện nằm trong chuỗi hoạt động văn hóa cuối tuần tại phố đi bộ Hồ Gươm, hứa hẹn mang đến không gian âm nhạc sôi động, kết nối cộng đồng." }
+    ];
+
+    // Dữ liệu ẩm thực (đã thay cà phê trứng bằng bánh cuốn Thanh Trì)
+    const foodsData = [
+        { id: "pho", name: "Phở Hà Nội", img: "https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Nước dùng trong, thịt mềm, hương vị đặc trưng.", fullDesc: "Phở Hà Nội là món ăn quốc hồn, được nấu từ nước dùng ninh từ xương ống và các loại gia vị như quế, hồi, thảo quả. Bánh phở mềm mịn, thịt bò tái hoặc chín, ăn kèm rau thơm, hành lá, chanh ớt. Những thương hiệu nổi tiếng như Phở Thìn (phố Lò Đúc), Phở Lý Quốc Sư, Phở Bát Đàn đã trở thành điểm đến ẩm thực không thể bỏ qua. Phở không chỉ là món ăn sáng mà còn là nét văn hóa đặc sắc của người Hà Nội." },
+        { id: "buncha", name: "Bún chả", img: "https://images.unsplash.com/photo-1583089892944-e4413ef60e9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Thịt nướng than hoa, ăn với bún và rau sống.", fullDesc: "Bún chả Hà Nội gồm chả viên và chả miếng nướng trên than hoa, ăn cùng bún rối, rau sống và nước chấm chua ngọt pha tỷ lệ hoàn hảo. Món ăn trở nên nổi tiếng thế giới khi cựu Tổng thống Obama thưởng thức tại quán Bún chả Hương Liên. Hương vị đậm đà, thơm lừng khói than khiến thực khách nhớ mãi. Địa chỉ ngon có thể kể đến Bún chả Số 1 Hàng Mành, Bún chả 34 Hàng Than." },
+        { id: "chaca", name: "Chả cá Lã Vọng", img: "https://images.unsplash.com/photo-1625938140130-7bd5a9e43cf8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Cá lăng tẩm ướp, chiên vàng ăn với thì là, bún.", fullDesc: "Chả cá Lã Vọng là đặc sản riêng của Hà Nội, xuất phát từ phố Chả Cá. Cá lăng hoặc cá quả được tẩm ướp nghệ, thì là, riềng, sau đó chiên trên chảo dầu sôi. Khi ăn, chả cá được để trên chảo nhỏ, ăn kèm bún, rau thì là, hành lá, đậu phộng rang, chấm mắm tôm pha chanh ớt. Hương vị đậm đà, béo ngậy, là trải nghiệm khó quên." },
+        { id: "banhcuon", name: "Bánh cuốn Thanh Trì", img: "https://images.unsplash.com/photo-1589302168068-964664d4dc46?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Bánh cuốn mỏng tang, nhân thịt, chả, ăn kèm nước chấm đặc biệt.", fullDesc: "Bánh cuốn Thanh Trì là đặc sản nổi tiếng của vùng ngoại ô Hà Nội. Bánh được tráng mỏng như tờ giấy, dai mềm, cuốn cùng nhân thịt băm, mộc nhĩ, hành khô. Thưởng thức cùng chả quế, rau thơm và nước chấm pha từ nước mắm ngon, chanh, ớt, tạo nên hương vị hài hòa, khó quên. Bánh cuốn Thanh Trì có thể tìm thấy ở nhiều quán ăn sáng tại Hà Nội, đặc biệt là khu vực Thanh Trì và phố cổ." },
+        { id: "banhtom", name: "Bánh tôm Hồ Tây", img: "https://images.unsplash.com/photo-1631515243349-e0b6f1ce7aa3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Bánh tôm giòn rụm, ăn cùng rau sống, chấm mắm chua ngọt.", fullDesc: "Bánh tôm Hồ Tây là món ăn vặt nổi tiếng, được làm từ tôm tươi, khoai tây bào sợi, bột mì chiên giòn. Thưởng thức bánh tôm nóng hổi bên bờ hồ Tây, nhìn cảnh hoàng hôn buông xuống là một trải nghiệm tuyệt vời. Các quán bánh tôm lâu đời như Thanh Tâm, Phủ Tây Hồ luôn thu hút thực khách." },
+        { id: "comvong", name: "Cốm làng Vòng", img: "https://images.unsplash.com/photo-1584326746796-18c8afb2d89a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Hương vị mùa thu Hà Nội.", fullDesc: "Cốm làng Vòng được làm từ lúa nếp non, mang màu xanh ngọc bích, hương thơm dịu nhẹ. Cốm thường được gói trong lá sen, ăn kèm chuối, hồng. Vào mùa thu, dạo phố Hà Nội và thưởng thức cốm là một nét đẹp văn hóa không thể thiếu. Ngoài ra, cốm còn được dùng để làm bánh cốm, chè cốm, trở thành đặc sản quà tặng ý nghĩa." }
+    ];
+
+    // Dữ liệu các trang khác giữ nguyên (about, destinations, culture, lifestyle)
+    const aboutItems = [
+        { id: "lichsu", name: "Lịch sử ngàn năm", img: "https://images.unsplash.com/photo-1588849953224-9cb0c5a6ec3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Hà Nội – hơn 1000 năm văn hiến, kinh đô của các triều đại.", fullDesc: "Từ năm 1010, vua Lý Thái Tổ dời đô về Thăng Long, mở ra kỷ nguyên phát triển rực rỡ. Trải qua các triều đại Lý, Trần, Lê, Nguyễn, Hà Nội luôn là trung tâm chính trị, văn hóa của đất nước. Ngày nay, Thủ đô lưu giữ nhiều di tích lịch sử, công trình kiến trúc cổ và những câu chuyện hào hùng. Phố cổ Hà Nội với 36 phố phường vẫn còn nguyên vẹn nét xưa, là nơi du khách có thể tìm thấy hồn cốt của Thăng Long xưa." },
+        { id: "kientruc", name: "Kiến trúc Đông - Tây", img: "https://images.unsplash.com/photo-1576053139770-2c7a7dcd8e26?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Sự giao thoa giữa kiến trúc cổ truyền và Pháp cổ.", fullDesc: "Hà Nội có sự pha trộn độc đáo giữa kiến trúc phương Đông (chùa Một Cột, đình làng) và kiến trúc Pháp (Nhà hát Lớn, Bưu điện, khách sạn Sofitel Metropole). Những con phố cổ với nhà ống, mái ngói rêu phong cùng những biệt thự Pháp cổ kính tạo nên bức tranh đô thị đặc sắc, thu hút du khách. Đây là minh chứng cho lịch sử giao lưu văn hóa lâu dài của Thủ đô." },
+        { id: "vaitro", name: "Trái tim chính trị - văn hóa", img: "https://images.unsplash.com/photo-1563357989-76e4de55d6ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Là Thủ đô, trung tâm văn hóa lớn nhất cả nước.", fullDesc: "Hà Nội là nơi đặt các cơ quan đầu não của Đảng và Nhà nước, đồng thời là trung tâm văn hóa, giáo dục, khoa học hàng đầu. Các bảo tàng, thư viện, nhà hát, trường đại học danh tiếng tập trung tại đây, tạo nên sức sống trí tuệ và nghệ thuật phong phú. Với vị thế là trung tâm văn hóa, Hà Nội thường xuyên tổ chức các sự kiện văn hóa, nghệ thuật tầm cỡ quốc tế." },
+        { id: "amthucgiaothoa", name: "Văn hóa ẩm thực giao thoa", img: "https://images.unsplash.com/photo-1583089892944-e4413ef60e9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Ẩm thực Hà Nội – sự kết tinh của nhiều vùng miền.", fullDesc: "Không chỉ nổi tiếng với phở, bún chả, Hà Nội còn là nơi hội tụ tinh hoa ẩm thực từ khắp mọi miền. Mỗi món ăn đều mang dấu ấn của sự tinh tế, từ cách chế biến đến thưởng thức. Các quán ăn vỉa hè, chợ đêm, nhà hàng cổ truyền đều góp phần tạo nên bức tranh ẩm thực đa dạng, phong phú, làm say lòng du khách." }
+    ];
+    const destinationsData = [
+        { id: "hoankiem", name: "Hồ Hoàn Kiếm", img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Biểu tượng của Hà Nội, gắn liền với truyền thuyết Rùa thần.", fullDesc: "Hồ Hoàn Kiếm còn gọi là Hồ Gươm, nằm giữa trung tâm thủ đô. Nổi bật là Tháp Rùa trên đảo nhỏ, cầu Thê Húc đỏ thắm dẫn vào đền Ngọc Sơn. Vào cuối tuần, khu vực quanh hồ trở thành phố đi bộ, nơi diễn ra nhiều hoạt động văn hóa, biểu diễn nghệ thuật. Đây là điểm hẹn lý tưởng để dạo chơi, ngắm cảnh và tìm hiểu về lịch sử Hà Nội." },
+        { id: "vanmieu", name: "Văn Miếu - Quốc Tử Giám", img: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Trường đại học đầu tiên của Việt Nam.", fullDesc: "Được xây dựng từ năm 1070, Văn Miếu thờ Khổng Tử và các bậc hiền triết. Năm 1076, Quốc Tử Giám được thành lập, trở thành trường đại học đầu tiên. Khu di tích có kiến trúc cổ kính với các bia đá ghi danh tiến sĩ, hồ Văn, khu Thái Học. Đây là nơi du khách thường đến cầu may mắn trong học tập và tìm hiểu truyền thống hiếu học của dân tộc." },
+        { id: "langbac", name: "Lăng Chủ tịch Hồ Chí Minh", img: "https://images.unsplash.com/photo-1585314062604-1a357de8b000?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Nơi an nghỉ của vị lãnh tụ vĩ đại.", fullDesc: "Lăng Bác được khánh thành năm 1975, nằm ở quảng trường Ba Đình lịch sử. Đây là nơi hàng triệu người dân và du khách quốc tế đến viếng, thể hiện lòng kính yêu đối với Chủ tịch Hồ Chí Minh. Khuôn viên xung quanh thoáng đãng, với các công trình như chùa Một Cột, Bảo tàng Hồ Chí Minh. Du khách nên đến vào buổi sáng sớm để hòa vào không khí trang nghiêm." },
+        { id: "phoco", name: "Phố cổ Hà Nội", img: "https://images.unsplash.com/photo-1576053139770-2c7a7dcd8e26?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "36 phố phường với kiến trúc cổ kính.", fullDesc: "Phố cổ Hà Nội là khu vực buôn bán sầm uất từ thế kỷ 13. Các con phố mang tên gắn với mặt hàng truyền thống như Hàng Bạc, Hàng Mã, Hàng Gai. Dạo bước trong phố cổ, du khách sẽ chiêm ngưỡng những ngôi nhà ống, đình đền cổ, chợ Đồng Xuân nhộn nhịp. Đây cũng là thiên đường ẩm thực với vô số quán ăn ngon, cà phê phố cổ nổi tiếng." },
+        { id: "bat trang", name: "Làng gốm Bát Tràng", img: "https://images.unsplash.com/photo-1584619524454-4c51cf1ae0c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Làng nghề gốm sứ truyền thống.", fullDesc: "Cách trung tâm Hà Nội khoảng 13km, Bát Tràng có lịch sử hơn 500 năm. Du khách có thể tham quan các xưởng gốm, xem quy trình làm gốm thủ công và tự tay nặn sản phẩm. Đây là địa chỉ lý tưởng để mua quà lưu niệm với đủ loại từ bát đĩa, bình hoa đến đồ trang trí tinh xảo. Đến Bát Tràng, bạn còn được thưởng thức ẩm thực ven sông Hồng." },
+        { id: "motcot", name: "Chùa Một Cột", img: "https://images.unsplash.com/photo-1583147816870-1ba04afc1c58?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Ngôi chùa có kiến trúc độc đáo nhất Việt Nam.", fullDesc: "Chùa Một Cột được xây dựng vào năm 1049 dưới thời vua Lý Thái Tông. Ngôi chùa được dựng trên một cột đá giữa hồ, mô phỏng đóa sen vươn lên mặt nước. Đây là biểu tượng của Phật giáo Việt Nam và là điểm tham quan không thể bỏ qua khi đến Hà Nội." },
+        { id: "nhalon", name: "Nhà hát Lớn Hà Nội", img: "https://images.unsplash.com/photo-1588849953224-9cb0c5a6ec3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Công trình kiến trúc Pháp cổ ấn tượng.", fullDesc: "Nhà hát Lớn được xây dựng từ năm 1901 đến 1911, là công trình kiến trúc tiêu biểu của Hà Nội thời Pháp thuộc. Với phong cách Tân cổ điển, đây là nơi diễn ra nhiều sự kiện văn hóa, nghệ thuật quan trọng. Du khách có thể tham quan bên ngoài và thưởng thức các buổi biểu diễn nghệ thuật đẳng cấp." }
+    ];
+    const cultureData = [
+        { id: "catru", name: "Ca trù", img: "https://images.unsplash.com/photo-1611477614390-72c9157c4f08?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Di sản văn hóa phi vật thể của nhân loại.", fullDesc: "Ca trù là bộ môn nghệ thuật cổ truyền độc đáo, kết hợp giữa thơ ca và âm nhạc. Với những điệu hát phong phú, ca trù từng được trình diễn trong các cung đình và không gian sinh hoạt văn hóa. UNESCO đã công nhận ca trù là Di sản văn hóa phi vật thể cần được bảo vệ khẩn cấp. Ngày nay, du khách có thể thưởng thức ca trù tại các câu lạc bộ, nhà hát truyền thống ở Hà Nội như CLB Ca trù Thăng Long." },
+        { id: "muaroinuoc", name: "Múa rối nước", img: "https://images.unsplash.com/photo-1544967082-d9d25f88d6f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Nghệ thuật sân khấu dân gian độc đáo.", fullDesc: "Múa rối nước ra đời từ nền văn minh lúa nước, với các tích trò dân gian, sinh hoạt làng quê. Nhà hát Múa rối nước Thăng Long là điểm biểu diễn nổi tiếng, thu hút du khách trong và ngoài nước. Những con rối gỗ điều khiển tinh xảo trên mặt nước tạo nên những màn trình diễn sống động, hài hước. Đây là nghệ thuật truyền thống mang đậm bản sắc dân tộc, đã được UNESCO ghi danh." },
+        { id: "hangtrong", name: "Tranh Hàng Trống", img: "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Dòng tranh dân gian đặc sắc của Hà Nội.", fullDesc: "Tranh Hàng Trống là một dòng tranh dân gian có từ thế kỷ 16, chuyên vẽ trên giấy dó, màu sắc tươi sáng, đề tài phong phú: tứ quý, chúc tụng, sinh hoạt đời thường. Hiện nay, nghệ nhân đang nỗ lực phục dựng và phát triển, mang đến những tác phẩm vừa truyền thống vừa sáng tạo. Du khách có thể tìm mua tranh tại các phố cổ như Hàng Trống, Hàng Ngang." },
+        { id: "hatxam", name: "Hát xẩm", img: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Loại hình nghệ thuật dân gian đặc sắc.", fullDesc: "Hát xẩm là loại hình âm nhạc dân gian của người Việt, thường được biểu diễn ở các chợ, bến đò. Với giọng hát mộc mạc, sâu lắng, hát xẩm kể lại những câu chuyện đời thường, lịch sử. Các nghệ nhân như NSND Hà Thị Cầu đã góp phần bảo tồn và phát triển hát xẩm. Hiện nay, du khách có thể thưởng thức xẩm ở các không gian văn hóa phố cổ, trung tâm nghệ thuật." },
+        { id: "lua", name: "Lụa Vạn Phúc", img: "https://images.unsplash.com/photo-1586611292717-f828b167408c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Làng nghề dệt lụa truyền thống.", fullDesc: "Làng Vạn Phúc (Hà Đông) nổi tiếng với nghề dệt lụa hơn 1000 năm. Sản phẩm lụa Vạn Phúc mềm mại, màu sắc tinh tế, từng được xuất khẩu sang Pháp. Du khách đến làng có thể tham quan quy trình dệt, mua sắm các sản phẩm lụa cao cấp và tìm hiểu về lịch sử làng nghề. Đây là điểm đến văn hóa không thể bỏ qua khi muốn tìm hiểu thủ công mỹ nghệ Hà Nội." }
+    ];
+    const lifestyleData = [
+        { id: "thanhlich", name: "Nét thanh lịch Hà Nội", img: "https://images.unsplash.com/photo-1562368861-d5d7b21c3f16?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Phong cách ứng xử tinh tế, nhẹ nhàng.", fullDesc: "Người Hà Nội nổi tiếng với sự thanh lịch, tế nhị trong lời nói và hành động. Dù sống giữa nhịp sống hiện đại, họ vẫn giữ được nếp nhà trầm lắng, hiếu khách. Đến Hà Nội, bạn dễ dàng cảm nhận được sự ân cần, chu đáo từ những người dân bản địa. Nét thanh lịch còn thể hiện qua cách ăn mặc, trang phục áo dài truyền thống, tạo nên phong thái riêng của người Hà Nội." },
+        { id: "trada", name: "Trà đá vỉa hè", img: "https://images.unsplash.com/photo-1575804703883-8c3f9f6a5a2e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Nét văn hóa thưởng trà đặc trưng.", fullDesc: "Trà đá vỉa hè là một phần không thể thiếu trong đời sống Hà Nội. Những quán trà nhỏ, ghế nhựa thấp, tách trà đá mát lạnh bên đường là nơi người dân tụ tập, trò chuyện, giải nhiệt sau những giờ làm việc. Đây cũng là không gian giao lưu thân tình, phản ánh tính cách cởi mở, gần gũi của người Hà Nội. Trà đá vỉa hè có mặt ở khắp các phố phường, từ sáng sớm đến tối muộn." },
+        { id: "capheviahe", name: "Cà phê vỉa hè", img: "https://images.unsplash.com/photo-1599598216669-521b9ad9a2c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Nét văn hóa thưởng thức độc đáo.", fullDesc: "Những quán cà phê vỉa hè nhỏ xinh, ghế nhựa thấp, ly cà phê đen hay cà phê trứng là một phần không thể thiếu trong đời sống Hà Nội. Đây là không gian để người dân trò chuyện, đọc báo, nhâm nhi và tận hưởng nhịp sống chậm rãi giữa lòng phố thị. Cà phê vỉa hè thường có mặt ở các góc phố, hè phố cổ, tạo nên bức tranh đô thị bình dị mà đầy chất thơ." },
+        { id: "phosach", name: "Phố sách Hà Nội", img: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Không gian văn hóa đọc độc đáo.", fullDesc: "Phố sách Hà Nội (đường 19/12) là điểm hẹn của những người yêu sách. Nơi đây tập trung nhiều nhà sách, quán cà phê sách, tổ chức các sự kiện ra mắt sách, giao lưu tác giả. Đây là không gian văn hóa sôi động, góp phần nuôi dưỡng thói quen đọc trong cộng đồng. Vào cuối tuần, phố sách luôn nhộn nhịp với người dân và du khách." },
+        { id: "chohoa", name: "Chợ hoa Quảng Bá", img: "https://images.unsplash.com/photo-1543561198-7d8a5ed6baba?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Chợ hoa đêm sôi động bên hồ Tây.", fullDesc: "Chợ hoa Quảng Bá là chợ hoa đêm lớn nhất Hà Nội, họp từ 2h sáng đến tận sáng. Đây là nơi cung cấp hoa tươi cho toàn thành phố, cũng là điểm tham quan thú vị cho du khách muốn trải nghiệm nhịp sống về đêm. Không khí nhộn nhịp, muôn sắc hoa và những người bán hàng thân thiện tạo nên bức tranh sinh động về đời sống Hà Nội." },
+        { id: "hangrong", name: "Gánh hàng rong", img: "https://images.unsplash.com/photo-1528352843353-0a65ab0f7ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", shortDesc: "Nét đẹp bình dị của phố phường.", fullDesc: "Những gánh hàng rong của các bà, các chị với đủ món: hoa quả, bánh trôi, chè, bánh rán… là hình ảnh quen thuộc trên khắp các con phố Hà Nội. Gánh hàng rong không chỉ mang lại thu nhập mà còn góp phần tạo nên vẻ đẹp bình dị, chân chất của thủ đô. Du khách thường thích thú dừng lại, mua vài món ăn vặt và trò chuyện với người bán." }
+    ];
+
+    // Các hàm render
+    function renderAbout() { const grid = document.getElementById('about-grid'); if(!grid) return; grid.innerHTML = ''; aboutItems.forEach(item => { const card = document.createElement('div'); card.className = 'card'; card.innerHTML = `<div class="card-img" style="background-image:url('${item.img}');"></div><div class="card-content"><h3>${item.name}</h3><p>${item.shortDesc}</p><button class="btn-detail" onclick="showDetail('about', '${item.id}')">Xem chi tiết</button></div>`; grid.appendChild(card); }); }
+    function renderDestinations() { const grid = document.getElementById('destinations-grid'); if(!grid) return; grid.innerHTML = ''; destinationsData.forEach(item => { const card = document.createElement('div'); card.className = 'card'; card.innerHTML = `<div class="card-img" style="background-image:url('${item.img}');"></div><div class="card-content"><h3>${item.name}</h3><p>${item.shortDesc}</p><button class="btn-detail" onclick="showDetail('destinations', '${item.id}')">Xem chi tiết</button></div>`; grid.appendChild(card); }); }
+    function renderCuisine() { const grid = document.getElementById('cuisine-grid'); if(!grid) return; grid.innerHTML = ''; foodsData.forEach(item => { const card = document.createElement('div'); card.className = 'food-card'; card.innerHTML = `<img src="${item.img}" alt="${item.name}"><h4>${item.name}</h4><p>${item.shortDesc}</p><button class="btn-detail" style="margin-top: auto; align-self: center;" onclick="showDetail('cuisine', '${item.id}')">Xem chi tiết</button>`; grid.appendChild(card); }); }
+    function renderCulture() { const grid = document.getElementById('culture-grid'); if(!grid) return; grid.innerHTML = ''; cultureData.forEach(item => { const card = document.createElement('div'); card.className = 'culture-card'; card.innerHTML = `<img src="${item.img}" alt="${item.name}"><h4>${item.name}</h4><p>${item.shortDesc}</p><button class="btn-detail" style="margin-top: auto; align-self: center;" onclick="showDetail('culture', '${item.id}')">Xem chi tiết</button>`; grid.appendChild(card); }); }
+    function renderLifestyle() { const grid = document.getElementById('lifestyle-grid'); if(!grid) return; grid.innerHTML = ''; lifestyleData.forEach(item => { const card = document.createElement('div'); card.className = 'lifestyle-card'; card.innerHTML = `<img src="${item.img}" alt="${item.name}"><h4>${item.name}</h4><p>${item.shortDesc}</p><button class="btn-detail" style="margin-top: auto; align-self: center;" onclick="showDetail('lifestyle', '${item.id}')">Xem chi tiết</button>`; grid.appendChild(card); }); }
+
+    // Hiển thị chi tiết (modal cho trang con)
+    window.showDetail = (page, id) => {
+        const gridId = `${page}-grid`;
+        const detailId = `${page}-detail`;
+        const grid = document.getElementById(gridId);
+        const detailContainer = document.getElementById(detailId);
+        const detailContent = document.getElementById(`${page}-detail-content`);
+        if(!grid || !detailContainer) return;
+        let dataItem = null;
+        if(page === 'about') dataItem = aboutItems.find(i => i.id === id);
+        else if(page === 'destinations') dataItem = destinationsData.find(i => i.id === id);
+        else if(page === 'cuisine') dataItem = foodsData.find(i => i.id === id);
+        else if(page === 'culture') dataItem = cultureData.find(i => i.id === id);
+        else if(page === 'lifestyle') dataItem = lifestyleData.find(i => i.id === id);
+        if(dataItem) {
+            let title = dataItem.name;
+            let img = dataItem.img;
+            let fullText = dataItem.fullDesc;
+            detailContent.innerHTML = `<img src="${img}" alt="${title}"><h2>${title}</h2><p>${fullText}</p>`;
+        }
+        grid.style.display = 'none';
+        detailContainer.classList.add('active-detail');
+        window.scrollTo({ top: detailContainer.offsetTop - 80, behavior: 'smooth' });
+    };
+    window.hideDetail = (page) => {
+        const gridId = `${page}-grid`;
+        const detailId = `${page}-detail`;
+        const grid = document.getElementById(gridId);
+        const detailContainer = document.getElementById(detailId);
+        if(grid && detailContainer) { grid.style.display = ''; detailContainer.classList.remove('active-detail'); }
+    };
+
+    // Điều hướng trang
+    function switchToPage(pageId) {
+        document.querySelectorAll('.page').forEach(page => page.classList.remove('active-page'));
+        document.getElementById(`${pageId}-page`).classList.add('active-page');
+        document.querySelectorAll('.nav-menu li').forEach(li => li.classList.remove('active'));
+        const activeLi = Array.from(document.querySelectorAll('.nav-menu li')).find(li => li.getAttribute('data-page') === pageId);
+        if(activeLi) activeLi.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        ['about', 'destinations', 'cuisine', 'culture', 'lifestyle'].forEach(p => hideDetail(p));
+    }
+    window.switchToPage = switchToPage;
+
+    // Sự kiện menu
+    document.querySelectorAll('.nav-menu li').forEach(li => { li.addEventListener('click', () => { const page = li.getAttribute('data-page'); if(page) switchToPage(page); }); });
+
+    // Render sự kiện trang chủ
+    function renderEvents() {
+        const container = document.getElementById('events-grid');
+        if (!container) return;
+        container.innerHTML = '';
+        eventsData.forEach(event => {
+            const card = document.createElement('div');
+            card.className = 'event-card';
+            card.innerHTML = `
+                <div class="event-img" style="background-image:url('${event.img}');"></div>
+                <div class="event-content">
+                    <div class="event-date"><i class="far fa-calendar-alt"></i> ${event.date}</div>
+                    <div class="event-title">${event.name}</div>
+                    <div class="event-location"><i class="fas fa-map-marker-alt"></i> ${event.location}</div>
+                    <button class="btn-small" onclick="showEventDetail('${event.id}')">Chi tiết →</button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    window.showEventDetail = (eventId) => {
+        const event = eventsData.find(e => e.id === eventId);
+        if (!event) return;
+        document.getElementById('modalEventImg').src = event.img;
+        document.getElementById('modalEventTitle').innerText = event.name;
+        document.getElementById('modalEventDate').innerHTML = `<i class="far fa-calendar-alt"></i> ${event.date}`;
+        document.getElementById('modalEventLocation').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${event.location}`;
+        document.getElementById('modalEventDesc').innerText = event.desc;
+        document.getElementById('eventModal').style.display = 'flex';
+    };
+    window.closeEventModal = () => {
+        document.getElementById('eventModal').style.display = 'none';
+    };
+    window.onclick = function(event) {
+        const modal = document.getElementById('eventModal');
+        if (event.target === modal) closeEventModal();
+    };
+
+    // Khởi tạo tất cả
+    renderAbout();
+    renderDestinations();
+    renderCuisine();
+    renderCulture();
+    renderLifestyle();
+    renderEvents();
+</script>
+</body>
+</html>
